@@ -12,18 +12,6 @@ definition.
 
 If you prefer LND's gRPC API please have a look at [LighntingJ](https://www.lightningj.org/).
 
-## Why this client?
-
-This library mostly exists because when I needed such a library [LighntingJ](https://www.lightningj.org/). wasn't (yet) supported on Apple Silicon....
-
-Other advantages are:
-
-- it's very easy to review (which you should always do when you handle any valuable assets, crypto or otherwise)
-- it supports good old HTTP/1.1 while gRPC is build on http/2. In a perfect world we would all have migrated to http/2 already but there might be
-  circumstances that might hinder its usage.
-- It serves as my playground for reproducible builds via maven ;-)
-
-
 ## QuickStart
 
 ### Maven
