@@ -20,7 +20,7 @@ If you prefer LND's gRPC API please have a look at [LighntingJ](https://www.ligh
 <dependency>
     <groupId>net.osslabz</groupId>
     <artifactId>lnd-rest-client</artifactId>
-    <version>1.0.1</version>
+    <version>1.0.2</version>
 </dependency>
 ```
 
