@@ -5,11 +5,10 @@
 [![Release](https://img.shields.io/github/actions/workflow/status/osslabz/lnd-rest-client/release.yml?branch=dev&label=release&logo=semanticrelease)](https://github.com/osslabz/lnd-rest-client/actions/workflows/release.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/net.osslabz/lnd-rest-client?label=Maven%20Central)](https://central.sonatype.com/artifact/net.osslabz/lnd-rest-client)
 
-lnd-http-client is a simple client to interact with [Lightning Network Daemon (LND)](https://github.com/lightningnetwork/lnd) via it's REST API.
-Thanks to the [API's excellent documentation](https://lightning.engineering/api-docs/api/lnd/) the client is simply generated based on it's swagger
-definition.
+Java client for the [Lightning Network Daemon (LND)](https://github.com/lightningnetwork/lnd) REST API, generated from its
+[swagger definition](https://lightning.engineering/api-docs/api/lnd/). It talks plain HTTP/1.1, where LND's gRPC API needs HTTP/2.
 
-If you prefer LND's gRPC API please have a look at [LighntingJ](https://www.lightningj.org/).
+If you prefer gRPC, have a look at [LightningJ](https://www.lightningj.org/).
 
 ## QuickStart
 
