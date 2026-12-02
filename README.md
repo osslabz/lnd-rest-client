@@ -1,4 +1,4 @@
-# lnd-rest-client
+# LND REST Client
 
 [![License](https://img.shields.io/github/license/osslabz/lnd-rest-client)](LICENSE)
 [![Build](https://img.shields.io/github/actions/workflow/status/osslabz/lnd-rest-client/build-on-push.yml?branch=dev&label=build&logo=git)](https://github.com/osslabz/lnd-rest-client/actions/workflows/build-on-push.yml)
@@ -10,12 +10,11 @@ Java client for the [Lightning Network Daemon (LND)](https://github.com/lightnin
 
 If you prefer gRPC, have a look at [LightningJ](https://www.lightningj.org/).
 
-## QuickStart
+## Installation
 
-### Maven
+Requires Java 17 or later.
 
 ```xml
-
 <dependency>
     <groupId>net.osslabz</groupId>
     <artifactId>lnd-rest-client</artifactId>
@@ -43,25 +42,34 @@ search that repository by default, so a build that wants a snapshot declares it:
 </repositories>
 ```
 
-### Usage
-
+## Usage
 
 ```java
-    String lndHost="localhost";
-    int lndPort=8080;
+import java.nio.file.Path;
+import net.osslabz.lnd.ApiException;
+import net.osslabz.lnd.LndApiClient;
+import net.osslabz.lnd.dto.LnrpcNetworkInfo;
 
-    String lndCertPath=Path.of(System.getProperty("user.home"),".lnd","tls.cert").toString();
-    String lndMacaroonPath=Path.of(System.getProperty("user.home"),".lnd","data","chain","bitcoin","mainnet","readonly.macaroon").toString();
+public class Example {
 
-    LndApiClient lndApiClient=new LndApiClient(lndHost,lndPort,lndCertPath,lndMacaroonPath,true);
+    public static void main(String[] args) throws ApiException {
+        String lndHost = "localhost";
+        int lndPort = 8080;
 
-    LnrpcNetworkInfo lnrpcNetworkInfo=lndApiClient.getLightningApi().getNetworkInfo();
+        String lndCertPath = Path.of(System.getProperty("user.home"), ".lnd", "tls.cert").toString();
+        String lndMacaroonPath = Path.of(System.getProperty("user.home"), ".lnd", "data", "chain", "bitcoin", "mainnet", "readonly.macaroon").toString();
 
-    log.debug("network info: {}",lnrpcNetworkInfo);
-```        
+        LndApiClient lndApiClient = new LndApiClient(lndHost, lndPort, lndCertPath, lndMacaroonPath, true);
 
-### Logging
+        LnrpcNetworkInfo networkInfo = lndApiClient.getLightningApi().getNetworkInfo();
 
-The actual client uses slf4j-api but doesn't package an implementation. This is up to the using application.
+        System.out.println("network info: " + networkInfo);
+    }
+}
+```
+
+## Logging
+
+The library logs through slf4j-api and ships no binding; the application adds one.
 With `debug` set to `true`, OkHttp logs every request and response in full through `java.util.logging`. The macaroon
 header shows up as `██` there.
