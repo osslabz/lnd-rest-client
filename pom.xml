@@ -557,6 +557,7 @@
                             <configOptions>
                                 <dateLibrary>java8</dateLibrary>
                                 <useJakartaEe>true</useJakartaEe>
+                                <hideGenerationTimestamp>true</hideGenerationTimestamp>
                             </configOptions>
                             <output>${project.build.directory}/generated-sources/openapi</output>
                             <generateApis>true</generateApis>
@@ -581,6 +582,7 @@
                             <configOptions>
                                 <dateLibrary>java8</dateLibrary>
                                 <useJakartaEe>true</useJakartaEe>
+                                <hideGenerationTimestamp>true</hideGenerationTimestamp>
                             </configOptions>
                             <output>${project.build.directory}/generated-sources/openapi</output>
                             <generateApis>true</generateApis>
