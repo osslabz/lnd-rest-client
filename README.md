@@ -73,3 +73,7 @@ public class Example {
 The library logs through slf4j-api and ships no binding; the application adds one.
 With `debug` set to `true`, OkHttp logs every request and response in full through `java.util.logging`. The macaroon
 header shows up as `██` there.
+
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE).
