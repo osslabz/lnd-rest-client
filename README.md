@@ -18,7 +18,7 @@ Requires Java 17 or later.
 <dependency>
     <groupId>net.osslabz</groupId>
     <artifactId>lnd-rest-client</artifactId>
-    <version>1.0.2</version>
+    <version>1.0.3</version>
 </dependency>
 ```
 
